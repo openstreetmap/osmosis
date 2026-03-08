@@ -32,13 +32,12 @@ public class KakasiPluginTest extends AbstractDataTest {
     /**
      * Tests a cafe in the Tokushima region with a dot in its name.
      *
-     * @see N34° 03.054 E134° 33.034.
-    
-    * @throws IOException
+     * @see N34° 03.054 E134° 33.034
+     * @throws IOException
      */
     @Test
     public void testCafeNode() throws IOException {
-        File sourceFile = dataUtils.createDataFile("v0_6/226504231-source.xml");
+        File sourceFile = dataUtils.createDataFile("v0_6/226504231.xml");
         File expectedFile = dataUtils.createDataFile("v0_6/226504231-expected.xml");
         File outputFile = dataUtils.newFile();
 
@@ -55,5 +54,34 @@ public class KakasiPluginTest extends AbstractDataTest {
         // @formatter:on
 
         dataUtils.compareFiles(outputFile, expectedFile);
+    }
+
+
+    /**
+     * Tests a hotel in the Tokushima region with two dots in its name.
+     *
+     * @see N34° 04.012 E134° 32.861
+     * @throws IOException
+     */
+    @Test
+    public void testHotelNode() throws IOException {
+        File sourceFile = dataUtils.createDataFile("v0_6/310173328.xml");
+        File expectedFile = dataUtils.createDataFile("v0_6/310173328-expected.xml");
+        File outputFile = dataUtils.newFile();
+
+        File configFile = dataUtils.createDataFile("v0_6/standard-user-config.xml");
+
+        // @formatter:off
+        Osmosis.run(new String[] {
+            "-q",
+            "--read-xml-0.6",
+            sourceFile.getPath(),
+            "--kakasi-0.6",
+            "file=" + configFile,
+            "--write-xml-0.6", outputFile.getPath() });
+        // @formatter:on
+
+        dataUtils.compareFiles(outputFile, expectedFile);
+
     }
 }
