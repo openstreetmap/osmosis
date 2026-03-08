@@ -16,6 +16,7 @@ public class KakasiPlugin implements PluginLoader {
 
         Map<String, TaskManagerFactory> tasks = new HashMap<String, TaskManagerFactory>();
         tasks.put("kakasi", transformFactory);
+        tasks.put("kakasi-0.6", transformFactory);
 
         return tasks;
     }

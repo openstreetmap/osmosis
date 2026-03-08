@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
+import org.openstreetmap.osmosis.core.OsmosisRuntimeException;
 import org.openstreetmap.osmosis.kakasi.v0_6.configuration.UserConfiguration;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.HalfToFullTransform;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.KakasiTransform;
@@ -27,20 +28,18 @@ public final class KakasiPipeline {
 
     private TransformProxy pre = new TransformProxy();
     private TransformProxy post = new TransformProxy();
+
+    // Apply the transforms in this order
     private Transform combined = new SequenceTransformDecorator(
-            // 1. split the string into runs of words
-            new SplitTransformDecorator(
-                    // 1. apply the transforms in this order
-                    new SequenceTransformDecorator(
-                            // 1. replace all characters except japanese ones to the latin1 codepage
-                            new UnAccentTransform(), new LigatureTransform(), new HalfToFullTransform(),
-                            // 2. user pre-transform
-                            pre,
-                            // 3. run kakasi on the string
-                            new KakasiTransform())),
-            // 1. trim the white space
+            // 1. replace all characters except japanese ones to the latin1 codepage
+            new UnAccentTransform(), new LigatureTransform(), new HalfToFullTransform(),
+            // 2. user pre-transform
+            pre,
+            // 3. split the string into runs of words
+            new SplitTransformDecorator(new KakasiTransform()),
+            // 4. trim the white space
             new TrimTransform(),
-            // 2. user post-transform
+            // 5. user post-transform
             post);
 
     private KakasiConfig config = KakasiConfig.createDefaultConfig();
@@ -87,16 +86,24 @@ public final class KakasiPipeline {
     public void init(UserConfiguration configuration) {
         List<String> dictionaries = configuration.getDictionaries().stream().map((p) -> p.toString()).toList();
         if (!dictionaries.isEmpty()) {
-            LOG.info("Loaded " + dictionaries.size() + " dictionaries.");
+            LOG.fine("Loaded " + dictionaries.size() + " dictionaries");
             this.config.setDictionaries(dictionaries);
         }
 
         Kakasi.configure(config);
 
+        // run to ensure correct initialization of kakasi buffers
+        String first = Kakasi.run("日本語");
+        if ("nihongo".equalsIgnoreCase(first)) {
+            LOG.fine("Kakasi initialized");
+        } else {
+            LOG.severe("Failed to convert '日本語' to 'nihongo'");
+            throw new OsmosisRuntimeException("Kakasi initialization error");
+        }
+
         Map<CharSequence, CharSequence> replacements = configuration.getReplacements().stream()
                 .collect(Collectors.toMap((r) -> r.getFrom(), (r) -> r.getTo()));
         this.pre.setProxy(new ReplacementTransform(replacements));
-
     }
 
 

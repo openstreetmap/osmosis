@@ -29,7 +29,6 @@ public class TestDataUtilities extends TemporaryFolder {
 
 	private static final Charset UTF8 = Charset.forName("UTF-8");
 
-
 	/**
 	 * Obtains the data file with the specified name. The name is a path
 	 * relative to the data input directory. The returned file will have any
@@ -63,8 +62,8 @@ public class TestDataUtilities extends TemporaryFolder {
 			String line;
 
 			// Open the data template file.
-			dataReader = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(
-					"/data/template/" + dataFileName), encoding));
+			dataReader = new BufferedReader(
+					new InputStreamReader(getClass().getResourceAsStream("/data/template/" + dataFileName), encoding));
 
 			// Create a temporary file and open it.
 			tmpFile = newFile();

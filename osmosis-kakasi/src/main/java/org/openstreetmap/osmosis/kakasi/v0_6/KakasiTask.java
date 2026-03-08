@@ -72,6 +72,7 @@ public class KakasiTask implements SinkSource {
         sink.initialize(metaData);
 
         pipeline.init(configuration);
+
     }
 
 
