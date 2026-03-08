@@ -11,6 +11,7 @@ import org.openstreetmap.osmosis.kakasi.v0_6.configuration.UserConfiguration;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.HalfToFullTransform;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.KakasiTransform;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.LigatureTransform;
+import org.openstreetmap.osmosis.kakasi.v0_6.transform.NoTransform;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.ReplacementTransform;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.SequenceTransformDecorator;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.SplitTransformDecorator;
@@ -41,8 +42,6 @@ public final class KakasiPipeline {
             new TrimTransform(),
             // 5. user post-transform
             post);
-
-    private KakasiConfig config = KakasiConfig.createDefaultConfig();
 
     private KakasiPipeline() {
         super();
@@ -79,15 +78,22 @@ public final class KakasiPipeline {
 
 
     public void init() {
+        KakasiConfig config = KakasiConfig.createDefaultConfig();
+
         Kakasi.configure(config);
+
+        this.pre.setProxy(new NoTransform());
+        this.post.setProxy(new NoTransform());
     }
 
 
     public void init(UserConfiguration configuration) {
+        KakasiConfig config = KakasiConfig.createDefaultConfig();
+
         List<String> dictionaries = configuration.getDictionaries().stream().map((p) -> p.toString()).toList();
         if (!dictionaries.isEmpty()) {
             LOG.fine("Loaded " + dictionaries.size() + " dictionaries");
-            this.config.setDictionaries(dictionaries);
+            config.setDictionaries(dictionaries);
         }
 
         Kakasi.configure(config);
