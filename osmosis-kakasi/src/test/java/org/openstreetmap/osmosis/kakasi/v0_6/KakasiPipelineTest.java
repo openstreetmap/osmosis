@@ -9,7 +9,7 @@ import org.openstreetmap.osmosis.testutil.AbstractDataTest;
 
 
 public class KakasiPipelineTest extends AbstractDataTest {
-    private final KakasiPipeline pipeline = KakasiPipeline.getInstance();
+    private final KakasiPipeline pipeline = new KakasiPipeline();
 
     @Before
     public void setUp() {

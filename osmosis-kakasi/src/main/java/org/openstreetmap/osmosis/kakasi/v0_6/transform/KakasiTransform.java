@@ -5,8 +5,27 @@ import org.villseriol.kakasi.api.Kakasi;
 
 
 public class KakasiTransform implements Transform {
+    private final Kakasi kakasi;
+
+    public KakasiTransform() {
+        super();
+        this.kakasi = new Kakasi();
+    }
+
+
+    public KakasiTransform(Kakasi kakasi) {
+        super();
+        this.kakasi = kakasi;
+    }
+
+
+    public Kakasi getKakasi() {
+        return kakasi;
+    }
+
+
     @Override
     public String action(String input) {
-        return Kakasi.run(input);
+        return kakasi.run(input);
     }
 }

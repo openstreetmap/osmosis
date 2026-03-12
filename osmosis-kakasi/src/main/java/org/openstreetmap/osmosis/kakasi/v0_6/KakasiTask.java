@@ -19,7 +19,7 @@ import org.openstreetmap.osmosis.kakasi.v0_6.configuration.UserConfigurationLoad
 
 public class KakasiTask implements SinkSource {
     private static final Logger LOG = Logger.getLogger(KakasiTask.class.getName());
-    private final KakasiPipeline pipeline = KakasiPipeline.getInstance();
+    private final KakasiPipeline pipeline = new KakasiPipeline();
     private final UserConfigurationLoader loader = UserConfigurationLoader.getInstance();
 
     private Sink sink;
@@ -72,7 +72,6 @@ public class KakasiTask implements SinkSource {
         sink.initialize(metaData);
 
         pipeline.init(configuration);
-
     }
 
 

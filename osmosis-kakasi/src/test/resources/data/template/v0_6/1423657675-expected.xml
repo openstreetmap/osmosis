@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="Osmosis 0.50.0-20-gfcc985ac-SNAPSHOT">
+  <node id="1423657675" version="2" timestamp="2025-12-26T07:45:24Z" uid="21586509" user="pseek" changeset="176423762" lat="34.067566" lon="134.547865">
+    <tag k="amenity" v="post_office"/>
+    <tag k="name:es" v="Oficina de Correos de Tokushima Kagoyamachi"/>
+    <tag k="name:pt" v="Correio de Tokushima Kagoyamachi"/>
+    <tag k="note" v="National-Land Numerical Information (Public Facility) 2006, MLIT Japan"/>
+    <tag k="note:ja" v="国土数値情報（公共施設データ）平成19年　国土交通省"/>
+    <tag k="opening_hours" v="Mo-Fr 09:00-17:00"/>
+    <tag k="operator:en" v="Japan Post"/>
+    <tag k="operator:ja" v="日本郵便"/>
+    <tag k="operator:short" v="郵便局"/>
+    <tag k="operator:short:en" v="JP"/>
+    <tag k="operator:short:ja" v="郵便局"/>
+    <tag k="operator:wikidata" v="Q11509260"/>
+    <tag k="phone" v="+81-88-625-4520"/>
+    <tag k="source" v="KSJ2"/>
+    <tag k="source_ref" v="http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"/>
+    <tag k="name:en" v="Tokushima Kagoyamachi Post Office"/>
+    <tag k="name:ja-Hira" v="tokushima kagoyamachi yuubinkyoku"/>
+    <tag k="operator" v="nippon yuubin"/>
+    <tag k="name:ja" v="tokushima kagoya machi yuubinkyoku"/>
+    <tag k="name" v="tokushima kagoya machi yuubinkyoku"/>
+    <tag k="addr:neighbourhood" v="kago ya machi"/>
+    <tag k="addr:city" v="tokushima shi"/>
+    <tag k="addr:province" v="tokushimaken"/>
+    <tag k="addr:block_number" v="2"/>
+    <tag k="addr:postcode" v="770-0914"/>
+    <tag k="addr:housenumber" v="18"/>
+  </node>
+</osm>

@@ -21,46 +21,39 @@ import org.openstreetmap.osmosis.kakasi.v0_6.transform.TrimTransform;
 import org.openstreetmap.osmosis.kakasi.v0_6.transform.UnAccentTransform;
 import org.villseriol.kakasi.api.Kakasi;
 import org.villseriol.kakasi.api.KakasiConfig;
+import org.villseriol.kakasi.api.KakasiConstants;
 
 
 public final class KakasiPipeline {
-    private static KakasiPipeline instance;
     private static final Logger LOG = Logger.getLogger(KakasiPipeline.class.getName());
 
-    private TransformProxy pre = new TransformProxy();
-    private TransformProxy post = new TransformProxy();
+    private final Kakasi kakasi = new Kakasi();
+    private final TransformProxy pre = new TransformProxy();
+    private final TransformProxy post = new TransformProxy();
 
     // Apply the transforms in this order
-    private Transform combined = new SequenceTransformDecorator(
-            // 1. replace all characters except japanese ones to the latin1 codepage
+    private final Transform combined = new SequenceTransformDecorator(
+            // replace all characters except japanese with latin1
             new UnAccentTransform(), new LigatureTransform(), new HalfToFullTransform(),
-            // 2. user pre-transform
+            // user pre-transform
             pre,
-            // 3. split the string into runs of words
-            new SplitTransformDecorator(new KakasiTransform()),
-            // 4. trim the white space
+            // split the string into runs of words
+            new SplitTransformDecorator(new KakasiTransform(kakasi)),
+            // trim the white space
             new TrimTransform(),
-            // 5. user post-transform
+            // user post-transform
             post);
 
-    private KakasiPipeline() {
+    public KakasiPipeline() {
         super();
-    }
-
-
-    public static KakasiPipeline getInstance() {
-        if (instance == null) {
-            instance = new KakasiPipeline();
-        }
-
-        return instance;
     }
 
 
     /**
      * Set a user configurable pre-transform.
      *
-     * @param transform the pre-transform to apply
+     * @param transform
+     *            the pre-transform to apply
      */
     public void setPreTransform(Transform transform) {
         this.pre.setProxy(transform);
@@ -70,7 +63,8 @@ public final class KakasiPipeline {
     /**
      * Set a user configurable post-transform.
      *
-     * @param transform the post-transform to apply
+     * @param transform
+     *            the post-transform to apply
      */
     public void setPostTransform(Transform transform) {
         this.post.setProxy(transform);
@@ -78,17 +72,15 @@ public final class KakasiPipeline {
 
 
     public void init() {
-        KakasiConfig config = KakasiConfig.createDefaultConfig();
-
-        Kakasi.configure(config);
-
         this.pre.setProxy(new NoTransform());
         this.post.setProxy(new NoTransform());
+
+        kakasi.configure(KakasiConstants.ASCII_CONFIG);
     }
 
 
     public void init(UserConfiguration configuration) {
-        KakasiConfig config = KakasiConfig.createDefaultConfig();
+        KakasiConfig config = new KakasiConfig(KakasiConstants.ASCII_CONFIG);
 
         List<String> dictionaries = configuration.getDictionaries().stream().map((p) -> p.toString()).toList();
         if (!dictionaries.isEmpty()) {
@@ -96,10 +88,10 @@ public final class KakasiPipeline {
             config.setDictionaries(dictionaries);
         }
 
-        Kakasi.configure(config);
+        kakasi.configure(config);
 
         // run to ensure correct initialization of kakasi buffers
-        String first = Kakasi.run("日本語");
+        String first = kakasi.run("にほんご");
         if ("nihongo".equalsIgnoreCase(first)) {
             LOG.fine("Kakasi initialized");
         } else {
