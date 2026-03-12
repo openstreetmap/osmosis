@@ -76,6 +76,8 @@ public final class KakasiPipeline {
         this.post.setProxy(new NoTransform());
 
         kakasi.configure(KakasiConstants.ASCII_CONFIG);
+
+        warmup();
     }
 
 
@@ -90,7 +92,18 @@ public final class KakasiPipeline {
 
         kakasi.configure(config);
 
-        // run to ensure correct initialization of kakasi buffers
+        warmup();
+
+        Map<CharSequence, CharSequence> replacements = configuration.getReplacements().stream()
+                .collect(Collectors.toMap((r) -> r.getFrom(), (r) -> r.getTo()));
+        this.pre.setProxy(new ReplacementTransform(replacements));
+    }
+
+
+    /**
+     * Run this to ensure correct initialization of kakasi buffers
+     */
+    private void warmup() {
         String first = kakasi.run("にほんご");
         if ("nihongo".equalsIgnoreCase(first)) {
             LOG.fine("Kakasi initialized");
@@ -98,10 +111,6 @@ public final class KakasiPipeline {
             LOG.severe("Failed to convert '日本語' to 'nihongo'");
             throw new OsmosisRuntimeException("Kakasi initialization error");
         }
-
-        Map<CharSequence, CharSequence> replacements = configuration.getReplacements().stream()
-                .collect(Collectors.toMap((r) -> r.getFrom(), (r) -> r.getTo()));
-        this.pre.setProxy(new ReplacementTransform(replacements));
     }
 
 

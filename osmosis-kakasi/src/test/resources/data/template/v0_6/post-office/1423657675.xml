@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<osm version="0.6" generator="openstreetmap-cgimap 2.1.0 (3285300 spike-07.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+<osm version="0.6" generator="Osmosis %VERSION%" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
  <node id="1423657675" visible="true" version="2" changeset="176423762" timestamp="2025-12-26T07:45:24Z" user="pseek" uid="21586509" lat="34.0675660" lon="134.5478650">
   <tag k="addr:block_number" v="2"/>
   <tag k="addr:city" v="徳島市"/>

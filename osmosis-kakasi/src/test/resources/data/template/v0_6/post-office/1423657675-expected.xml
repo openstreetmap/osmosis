@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<osm version="0.6" generator="Osmosis 0.50.0-26-gd4c9d7e8-SNAPSHOT">
+<osm version="0.6" generator="Osmosis %VERSION%">
   <node id="1423657675" version="2" timestamp="2025-12-26T07:45:24Z" uid="21586509" user="pseek" changeset="176423762" lat="34.067566" lon="134.547865">
     <tag k="addr:block_number" v="2"/>
     <tag k="addr:city" v="tokushima shi"/>

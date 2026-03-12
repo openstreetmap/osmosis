@@ -23,7 +23,7 @@ public class KakasiPluginTest extends AbstractDataTest {
             "-q",
             "--read-xml-0.6",
             sourceFile.getPath(),
-            "--kakasi",
+            "--kakasi-0.6",
             "file=" + configFile,
             "--tag-sort-0.6",
             "--write-xml-0.6", outputFile.getPath() });
