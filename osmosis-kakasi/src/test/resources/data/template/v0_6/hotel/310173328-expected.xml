@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<osm version="0.6" generator="Osmosis %VERSION%">
+<osm version="0.6" generator="Osmosis 0.50.0-26-gd4c9d7e8-SNAPSHOT">
   <way id="310173328" version="2" timestamp="2014-11-26T11:43:03Z" uid="2152830" user="mitsurukikkawa(non-active)" changeset="27042849">
     <nd ref="3155505277"/>
     <nd ref="3155505278"/>
@@ -15,9 +15,9 @@
     <tag k="addr:postcode" v="770-0923"/>
     <tag k="addr:street" v="大道"/>
     <tag k="building" v="yes"/>
+    <tag k="name" v="sauna·kapuseru·samittopuraza"/>
     <tag k="phone" v="088-622-1177"/>
     <tag k="tourism" v="hotel"/>
     <tag k="website" v="http://www.tk2.nmt.ne.jp/~3met/"/>
-    <tag k="name" v="sauna·kapuseru·samittopuraza"/>
   </way>
 </osm>

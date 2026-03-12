@@ -12,8 +12,8 @@ import org.openstreetmap.osmosis.testutil.AbstractDataTest;
 public class KakasiPluginTest extends AbstractDataTest {
     @Test
     public void testHospitalNode() throws IOException {
-        File sourceFile = dataUtils.createDataFile("v0_6/385218500.xml");
-        File expectedFile = dataUtils.createDataFile("v0_6/385218500-expected.xml");
+        File sourceFile = dataUtils.createDataFile("v0_6/hospital/385218500.xml");
+        File expectedFile = dataUtils.createDataFile("v0_6/hospital/385218500-expected.xml");
         File outputFile = dataUtils.newFile();
 
         File configFile = dataUtils.createDataFile("v0_6/standard-user-config.xml");
@@ -25,6 +25,7 @@ public class KakasiPluginTest extends AbstractDataTest {
             sourceFile.getPath(),
             "--kakasi",
             "file=" + configFile,
+            "--tag-sort-0.6",
             "--write-xml-0.6", outputFile.getPath() });
         // @formatter:on
 
@@ -40,8 +41,8 @@ public class KakasiPluginTest extends AbstractDataTest {
      */
     @Test
     public void testCafeNode() throws IOException {
-        File sourceFile = dataUtils.createDataFile("v0_6/226504231.xml");
-        File expectedFile = dataUtils.createDataFile("v0_6/226504231-expected.xml");
+        File sourceFile = dataUtils.createDataFile("v0_6/cafe/226504231.xml");
+        File expectedFile = dataUtils.createDataFile("v0_6/cafe/226504231-expected.xml");
         File outputFile = dataUtils.newFile();
 
         File configFile = dataUtils.createDataFile("v0_6/standard-user-config.xml");
@@ -53,6 +54,7 @@ public class KakasiPluginTest extends AbstractDataTest {
             sourceFile.getPath(),
             "--kakasi-0.6",
             "file=" + configFile,
+            "--tag-sort-0.6",
             "--write-xml-0.6", outputFile.getPath() });
         // @formatter:on
 
@@ -68,8 +70,8 @@ public class KakasiPluginTest extends AbstractDataTest {
      */
     @Test
     public void testHotelNode() throws IOException {
-        File sourceFile = dataUtils.createDataFile("v0_6/310173328.xml");
-        File expectedFile = dataUtils.createDataFile("v0_6/310173328-expected.xml");
+        File sourceFile = dataUtils.createDataFile("v0_6/hotel/310173328.xml");
+        File expectedFile = dataUtils.createDataFile("v0_6/hotel/310173328-expected.xml");
         File outputFile = dataUtils.newFile();
 
         File configFile = dataUtils.createDataFile("v0_6/standard-user-config.xml");
@@ -81,6 +83,7 @@ public class KakasiPluginTest extends AbstractDataTest {
             sourceFile.getPath(),
             "--kakasi-0.6",
             "file=" + configFile,
+            "--tag-sort-0.6",
             "--write-xml-0.6", outputFile.getPath() });
         // @formatter:on
 
@@ -89,15 +92,16 @@ public class KakasiPluginTest extends AbstractDataTest {
 
 
     /**
-     * Tests a post office in the Tokushima region with address processing as well.
+     * Tests a post office in the Tokushima region with address processing as
+     * well.
      *
      * @see 34.0675660, 134.5478650
      * @throws IOException
      */
     @Test
     public void testPostOfficeNode() throws IOException {
-        File sourceFile = dataUtils.createDataFile("v0_6/1423657675.xml");
-        File expectedFile = dataUtils.createDataFile("v0_6/1423657675-expected.xml");
+        File sourceFile = dataUtils.createDataFile("v0_6/post-office/1423657675.xml");
+        File expectedFile = dataUtils.createDataFile("v0_6/post-office/1423657675-expected.xml");
         File outputFile = dataUtils.newFile();
 
         File configFile = dataUtils.createDataFile("v0_6/standard-user-config.xml");
@@ -112,6 +116,7 @@ public class KakasiPluginTest extends AbstractDataTest {
             "file=" + configFile,
             "--kakasi-0.6",
             "file=" + addressConfigFile,
+            "--tag-sort-0.6",
             "--write-xml-0.6", outputFile.getPath() });
         // @formatter:on
 
