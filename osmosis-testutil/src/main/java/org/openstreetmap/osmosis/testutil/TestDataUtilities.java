@@ -12,6 +12,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.zip.GZIPOutputStream;
 
 import org.junit.Assert;
@@ -28,6 +31,28 @@ import org.openstreetmap.osmosis.core.OsmosisRuntimeException;
 public class TestDataUtilities extends TemporaryFolder {
 
 	private static final Charset UTF8 = Charset.forName("UTF-8");
+	private final Map<String, String> tokens = new HashMap<>();
+
+	/**
+	 * Clears all entries in the token map.
+	 */
+	public void clearTokens() {
+		tokens.clear();
+	}
+
+	/**
+	 * Adds a token and value replacement to the internal map.
+	 * 
+	 * @param token the token
+	 * @param value the value
+	 */
+	public void addToken(String token, String value) {
+		if (token == null || "".equals(token)) {
+			Assert.fail("Provided token can not be blank.");	
+		}
+
+		tokens.putIfAbsent(token, value);
+	}
 
 	/**
 	 * Obtains the data file with the specified name. The name is a path
@@ -72,6 +97,11 @@ public class TestDataUtilities extends TemporaryFolder {
 			// Copy all data into the temp file replacing the version string.
 			while ((line = dataReader.readLine()) != null) {
 				line = line.replace("%VERSION%", OsmosisConstants.VERSION);
+
+				for (Entry<String, String> entry : tokens.entrySet()) {
+					line = line.replace(entry.getKey(), entry.getValue());
+				}
+
 				dataWriter.write(line);
 				dataWriter.newLine();
 			}

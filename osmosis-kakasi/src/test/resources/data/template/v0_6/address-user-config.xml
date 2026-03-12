@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
+    <!-- List of dictionaries to use -->
+    <dictionary-list>
+        <dictionary path="%DICT_STATION%" />
+        <dictionary path="%DICT_GEO%" />
+        <dictionary path="%DICT_PROPERNOUN%" />
+    </dictionary-list>
     <!-- List of tags to transform -->
     <tag-list>
         <tag key="addr:.*" />

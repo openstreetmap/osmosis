@@ -1,15 +1,54 @@
 // This software is released into the Public Domain.  See copying.txt for details.
 package org.openstreetmap.osmosis.kakasi;
 
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.Charset;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import org.openstreetmap.osmosis.core.Osmosis;
 import org.openstreetmap.osmosis.testutil.AbstractDataTest;
 
 
 public class KakasiPluginTest extends AbstractDataTest {
+    private static final Charset EUC_JP = Charset.forName("EUCJP");
+
+    @Before
+    public void setUp() {
+        File largeDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.L", EUC_JP);
+        assertNotNull(largeDictionary);
+        assertTrue(largeDictionary.exists());
+
+        File geoDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.geo", EUC_JP);
+        assertNotNull(geoDictionary);
+        assertTrue(geoDictionary.exists());
+
+        File stationDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.station", EUC_JP);
+        assertNotNull(stationDictionary);
+        assertTrue(stationDictionary.exists());
+
+        File propperNounDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.propernoun", EUC_JP);
+        assertNotNull(propperNounDictionary);
+        assertTrue(propperNounDictionary.exists());
+
+        dataUtils.addToken("%DICT_LARGE%", largeDictionary.getAbsolutePath());
+        dataUtils.addToken("%DICT_STATION%", stationDictionary.getAbsolutePath());
+        dataUtils.addToken("%DICT_GEO%", geoDictionary.getAbsolutePath());
+        dataUtils.addToken("%DICT_PROPERNOUN%", propperNounDictionary.getAbsolutePath());
+    }
+
+
+    @After
+    public void tareDown() {
+        dataUtils.clearTokens();
+    }
+
+
     @Test
     public void testHospitalNode() throws IOException {
         File sourceFile = dataUtils.createDataFile("v0_6/hospital/385218500.xml");
