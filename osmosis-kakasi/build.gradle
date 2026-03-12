@@ -18,8 +18,6 @@ sourceSets {
     test {
         resources {
             setSrcDirs(["src/test/resources", "src/shared/resources"])
-            include "data/template/v0_6/**/*"
-            include "dict/SKK-JISYO.*"
         }
     }
 }
