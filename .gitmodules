@@ -1,3 +1,3 @@
-[submodule "osmosis-kakasi/src/test/resources/data/template/v0_6/dict"]
+[submodule "osmosis-kakasi/src/shared/resources/dict"]
 	path = osmosis-kakasi/src/shared/resources/dict
 	url = https://github.com/skk-dev/dict.git
