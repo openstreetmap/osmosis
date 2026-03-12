@@ -67,10 +67,22 @@ public class TestDataUtilities extends TemporaryFolder {
 		return createDataFile(dataFileName, UTF8);
 	}
 
+	/**
+	 * Obtains the data file with the specified name. The name is a path
+	 * relative to the resource directory. The returned file will have any
+	 * occurrences of %VERSION% replaced with the current version.
+	 *
+	 * @param dataFileName
+	 *            The name of the data file to be loaded.
+	 * @return The file object pointing to the data file.
+	 */
+	public File createResourceFile(String dataFileName) {
+		return createResourceFile(dataFileName, UTF8);
+	}
 
 	/**
 	 * Obtains the data file with the specified name. The name is a path
-	 * relative to the data input directory. The returned file will have any
+	 * relative to the resource directory. The returned file will have any
 	 * occurrences of %VERSION% replaced with the current version.
 	 *
 	 * @param dataFileName
@@ -79,7 +91,7 @@ public class TestDataUtilities extends TemporaryFolder {
 	 *            The encoding of the data file to be loaded.
 	 * @return The file object pointing to the data file.
 	 */
-	public File createDataFile(String dataFileName, Charset encoding) {
+	public File createResourceFile(String dataFileName, Charset encoding) {
 		try {
 			BufferedReader dataReader;
 			BufferedWriter dataWriter;
@@ -88,7 +100,7 @@ public class TestDataUtilities extends TemporaryFolder {
 
 			// Open the data template file.
 			dataReader = new BufferedReader(
-					new InputStreamReader(getClass().getResourceAsStream("/data/template/" + dataFileName), encoding));
+					new InputStreamReader(getClass().getResourceAsStream(dataFileName), encoding));
 
 			// Create a temporary file and open it.
 			tmpFile = newFile();
@@ -113,6 +125,22 @@ public class TestDataUtilities extends TemporaryFolder {
 		} catch (IOException e) {
 			throw new OsmosisRuntimeException("Unable to build test data file " + dataFileName, e);
 		}
+	}
+
+
+	/**
+	 * Obtains the data file with the specified name. The name is a path
+	 * relative to the data input directory. The returned file will have any
+	 * occurrences of %VERSION% replaced with the current version.
+	 *
+	 * @param dataFileName
+	 *            The name of the data file to be loaded.
+	 * @param encoding
+	 *            The encoding of the data file to be loaded.
+	 * @return The file object pointing to the data file.
+	 */
+	public File createDataFile(String dataFileName, Charset encoding) {
+		return createResourceFile("/data/template/" + dataFileName, encoding);
 	}
 
 

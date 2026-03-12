@@ -10,9 +10,16 @@ dependencies {
 sourceSets {
     main {
         resources {
-            setSrcDirs(["src/main/resources"])
-            include "dict/SKK-JISYO.*"
+            setSrcDirs(["src/main/resources", "src/shared/resources"])
             include "*.conf"
+            include "dict/SKK-JISYO.*"
+        }
+    }
+    test {
+        resources {
+            setSrcDirs(["src/test/resources", "src/shared/resources"])
+            include "data/template/v0_6/**/*"
+            include "dict/SKK-JISYO.*"
         }
     }
 }

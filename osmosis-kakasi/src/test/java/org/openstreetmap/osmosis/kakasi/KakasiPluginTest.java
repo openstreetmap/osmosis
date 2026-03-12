@@ -16,23 +16,23 @@ import org.openstreetmap.osmosis.testutil.AbstractDataTest;
 
 
 public class KakasiPluginTest extends AbstractDataTest {
-    private static final Charset EUC_JP = Charset.forName("EUCJP");
+    private static final Charset EUC_JP = Charset.forName("EUC-JP");
 
     @Before
     public void setUp() {
-        File largeDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.L", EUC_JP);
+        File largeDictionary = dataUtils.createResourceFile("/dict/SKK-JISYO.L", EUC_JP);
         assertNotNull(largeDictionary);
         assertTrue(largeDictionary.exists());
 
-        File geoDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.geo", EUC_JP);
+        File geoDictionary = dataUtils.createResourceFile("/dict/SKK-JISYO.geo", EUC_JP);
         assertNotNull(geoDictionary);
         assertTrue(geoDictionary.exists());
 
-        File stationDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.station", EUC_JP);
+        File stationDictionary = dataUtils.createResourceFile("/dict/SKK-JISYO.station", EUC_JP);
         assertNotNull(stationDictionary);
         assertTrue(stationDictionary.exists());
 
-        File propperNounDictionary = dataUtils.createDataFile("../../dict/SKK-JISYO.propernoun", EUC_JP);
+        File propperNounDictionary = dataUtils.createResourceFile("/dict/SKK-JISYO.propernoun", EUC_JP);
         assertNotNull(propperNounDictionary);
         assertTrue(propperNounDictionary.exists());
 
