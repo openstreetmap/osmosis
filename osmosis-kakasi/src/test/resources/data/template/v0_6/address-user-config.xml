@@ -2,9 +2,9 @@
 <configuration>
     <!-- List of dictionaries to use -->
     <dictionary-list>
-        <dictionary path="%DICT_STATION%" />
-        <dictionary path="%DICT_GEO%" />
-        <dictionary path="%DICT_PROPERNOUN%" />
+        <dictionary alias="station" />
+        <dictionary alias="geo" />
+        <dictionary alias="propernoun" />
     </dictionary-list>
     <!-- List of tags to transform -->
     <tag-list>
