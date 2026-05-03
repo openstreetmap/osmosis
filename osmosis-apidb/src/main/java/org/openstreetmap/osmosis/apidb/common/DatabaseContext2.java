@@ -16,6 +16,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionCallback;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -47,6 +48,12 @@ public class DatabaseContext2 implements AutoCloseable {
     	dataSource = DataSourceFactory.createDataSource(loginCredentials);
     	txnManager = new DataSourceTransactionManager(dataSource);
     	txnTemplate = new TransactionTemplate(txnManager);
+    	// Use REPEATABLE READ so that all sequential reads within one osmosis dump
+    	// (way_nodes read, then nodes geometry read, then relations read) share a
+    	// single MVCC snapshot.  Without this, READ COMMITTED lets a concurrent
+    	// cgimap edit delete nodes between the two reads, producing ways with
+    	// missing node references ("Way with less than two nodes" in osmium).
+    	txnTemplate.setIsolationLevel(TransactionDefinition.ISOLATION_REPEATABLE_READ);
     	jdbcTemplate = new JdbcTemplate(dataSource);
     	this.dbType = loginCredentials.getDbType();
     	
